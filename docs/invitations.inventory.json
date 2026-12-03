@@ -590,7 +590,7 @@
         "files": 20,
         "images": 18,
         "audio": 1,
-        "bytes": 18099563,
+        "bytes": 18099560,
         "megabytes": 17.26
       }
     },
@@ -620,7 +620,7 @@
         "files": 8,
         "images": 3,
         "audio": 2,
-        "bytes": 9085522,
+        "bytes": 9085519,
         "megabytes": 8.66
       }
     },
@@ -649,7 +649,7 @@
         "files": 15,
         "images": 13,
         "audio": 1,
-        "bytes": 7816172,
+        "bytes": 7816169,
         "megabytes": 7.45
       }
     },
@@ -678,7 +678,7 @@
         "files": 17,
         "images": 15,
         "audio": 1,
-        "bytes": 8265683,
+        "bytes": 8265680,
         "megabytes": 7.88
       }
     },
@@ -847,17 +847,19 @@
         "calendar": true
       },
       "sourceFiles": [
+        "src/invitations/vero-y-juan/album.css",
+        "src/invitations/vero-y-juan/Album.jsx",
         "src/invitations/vero-y-juan/DESIGN.md",
         "src/invitations/vero-y-juan/index.jsx",
         "src/invitations/vero-y-juan/invitation.css"
       ],
       "designBrief": "src/invitations/vero-y-juan/DESIGN.md",
       "assets": {
-        "files": 11,
-        "images": 10,
+        "files": 12,
+        "images": 11,
         "audio": 1,
-        "bytes": 5119949,
-        "megabytes": 4.88
+        "bytes": 5167910,
+        "megabytes": 4.93
       }
     },
     {
@@ -913,7 +915,7 @@
         "files": 17,
         "images": 17,
         "audio": 0,
-        "bytes": 2272084,
+        "bytes": 2272076,
         "megabytes": 2.17
       }
     },
@@ -970,7 +972,7 @@
         "files": 21,
         "images": 20,
         "audio": 0,
-        "bytes": 14908473,
+        "bytes": 14908476,
         "megabytes": 14.22
       }
     }

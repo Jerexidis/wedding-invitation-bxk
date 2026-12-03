@@ -124,6 +124,15 @@
 .ays-family article span, .ays-padrinos span { display: block; margin-bottom: 1rem; font-size: .58rem; letter-spacing: .25em; text-transform: uppercase; }
 .ays-family article h3, .ays-padrinos h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 500; }
 .ays-family article b, .ays-padrinos b { display: block; margin: .25rem; color: var(--ays-gold); font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; }
+.ays-family__parents { display: grid; gap: 1rem; max-width: 920px; margin: auto; }
+.ays-family__card { position: relative; }
+.ays-family__card--bride { overflow: hidden; }
+.ays-family__name-with-dove { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+.ays-family__dove { width: 36px !important; height: 36px; flex: 0 0 auto; object-fit: contain; opacity: .72; }
+.ays-family__children { max-width: 920px; margin: 1rem auto 0; padding: 1.6rem 1rem; border-top: 1px solid rgba(32,41,56,.16); text-align: center; }
+.ays-family__children > span { display: block; margin-bottom: .5rem; font-size: .58rem; letter-spacing: .25em; text-transform: uppercase; }
+.ays-family__children p { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; }
+.ays-family__children i { margin: 0 .35rem; color: var(--ays-slate); font-size: .8em; }
 .ays-padrinos { max-width: 620px; margin: 1rem auto 0; padding: 2rem 1rem; border: 1px solid rgba(142,154,168,.3); background: rgba(255,255,255,.42); box-shadow: inset 0 0 30px rgba(255,255,255,.75); text-align: center; }
 .ays-padrinos h3 b { display: inline; }
 
@@ -195,6 +204,13 @@
 .ays-gallery__grid img { height: 230px; object-fit: cover; }
 .ays-gallery__grid img:nth-child(3n+1) { grid-row: span 2; height: 460px; }
 
+.ays-album-invite { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 4rem 1.5rem; background: var(--ays-paper); text-align: center; }
+.ays-album-invite p { font-size: .58rem; letter-spacing: .24em; text-transform: uppercase; }
+.ays-album-invite h2 { margin-top: .25rem; font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 500; }
+.ays-album-invite a { display: inline-flex; align-items: center; gap: .8rem; padding: .9rem 1.35rem; border: 1px solid var(--ays-slate-dark); color: var(--ays-slate-dark); font-size: .62rem; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
+.ays-album-invite a:hover { background: var(--ays-slate-dark); color: #fff; }
+.ays-album-invite a span { font-size: 1rem; }
+
 .ays-rsvp { display: grid; background: #e8ebee; }
 .ays-rsvp__photo { min-height: 420px; }
 .ays-rsvp__photo img { height: 100%; object-fit: cover; object-position: center; }
@@ -251,7 +267,7 @@
 @media (min-width: 760px) {
     .ays-save-date { grid-template-columns: 1.35fr 1fr; }
     .ays-save-date__photo, .ays-save-date__card { min-height: 650px; }
-    .ays-family__grid, .ays-events__grid { grid-template-columns: repeat(2, 1fr); }
+    .ays-family__grid, .ays-family__parents, .ays-events__grid { grid-template-columns: repeat(2, 1fr); }
     .ays-gifts__options { grid-template-columns: repeat(2, 1fr); }
     .ays-gallery__grid { grid-template-columns: repeat(4, 1fr); }
     .ays-gallery__grid img { height: 300px; }

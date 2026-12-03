@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
     CalendarDays,
     ChevronDown,
@@ -67,11 +68,11 @@ function useCountdown() {
     return time
 }
 
-function SectionTitle({ eyebrow, children, light = false }) {
+function SectionTitle({ eyebrow, children, light = false, id }) {
     return (
         <header className={`ays-heading${light ? ' ays-heading--light' : ''}`} data-reveal>
             <span>{eyebrow}</span>
-            <h2>{children}</h2>
+            <h2 id={id}>{children}</h2>
             <i aria-hidden="true" />
         </header>
     )
@@ -280,6 +281,45 @@ function Padrinos() {
     )
 }
 
+function Family() {
+    return (
+        <section className="ays-family" aria-labelledby="ays-family-title">
+            <SectionTitle eyebrow="Con cariño" id="ays-family-title">Nuestras familias</SectionTitle>
+            <div className="ays-family__parents">
+                <article className="ays-family__card ays-family__card--bride" data-reveal>
+                    <span>Papás de la novia</span>
+                    <div className="ays-family__name-with-dove">
+                        <h3>Ma. Socorro Zapata</h3>
+                        <img className="ays-family__dove" src={`${BASE}/img/dove.png`} alt="" aria-hidden="true" />
+                    </div>
+                    <h3>Rigoberto López</h3>
+                </article>
+                <article className="ays-family__card" data-reveal>
+                    <span>Papás del novio</span>
+                    <h3>Ma. Socorro Chávez</h3>
+                    <h3>Ismael Lara</h3>
+                </article>
+            </div>
+            <div className="ays-family__children" data-reveal>
+                <span>Nuestros hijos</span>
+                <p>Juan Pablo <i aria-hidden="true">&</i> Danny</p>
+            </div>
+        </section>
+    )
+}
+
+function AlbumInvitationLink() {
+    return (
+        <section className="ays-album-invite">
+            <div>
+                <p>Los recuerdos siguen creciendo</p>
+                <h2>Álbum digital</h2>
+            </div>
+            <Link to="/i/vero-y-juan/album">Comparte tus fotos <span aria-hidden="true">↗</span></Link>
+        </section>
+    )
+}
+
 function Events() {
     return (
         <section className="ays-events">
@@ -414,9 +454,11 @@ export default function VeroYJuan({ hideGallery = false }) {
                     <Welcome />
                     <Countdown />
                     <Padrinos />
+                    <Family />
                     <Events />
                     <DressCode />
                     <Gallery hidden={hideGallery} />
+                    <AlbumInvitationLink />
                     <footer className="ays-footer">
                         <Heart size={22} fill="currentColor" />
                         <h2>Vero <i>&</i> Juan</h2>

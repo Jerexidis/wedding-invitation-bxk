@@ -130,6 +130,14 @@
 .album-hero__glow--one { top: -190px; left: -140px; }
 .album-hero__glow--two { right: -170px; bottom: -180px; }
 
+.album-hero__decoration {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
 .album-hero__content {
     position: relative;
     z-index: 1;

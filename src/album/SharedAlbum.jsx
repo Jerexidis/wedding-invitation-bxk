@@ -76,6 +76,7 @@ export default function SharedAlbum({
     invitationLabel = 'Volver a la invitación',
     albumStore = defaultAlbumStore,
     downloadsEnabled = false,
+    heroDecoration = null,
     configurationErrorText = 'Falta configurar la conexión con Supabase.',
     loadErrorText = 'No fue posible cargar las fotografías. Inténtalo de nuevo en unos minutos.',
 }) {
@@ -188,6 +189,7 @@ export default function SharedAlbum({
             <section className="album-hero">
                 <div className="album-hero__glow album-hero__glow--one" />
                 <div className="album-hero__glow album-hero__glow--two" />
+                {heroDecoration && <div className="album-hero__decoration">{heroDecoration}</div>}
                 <div className="album-hero__content">
                     <div className="album-kicker"><Heart size={14} fill="currentColor" /> {kicker}</div>
                     {heroImage && (

@@ -38,6 +38,7 @@ index.html
         /i/:slug                -> registry lookup -> lazy invitation component
         /i/boda-lorena-y-arturo/album -> Supabase-themed guest photo album
         /i/gretel-y-geraldine/album    -> private Google Drive-backed guest album
+        /i/vero-y-juan/album           -> Drive-backed guest photo album for Vero and Juan
         /album-xv-fati                 -> Fati's XV birthday album (Google Drive-backed)
         /xv-fati                       -> legacy alias for the XV de Fati album
         /album-orlanndo                -> legacy alias for the XV de Fati album
@@ -213,6 +214,10 @@ they must never use the `VITE_` prefix. Orlanndo uses
 `ALBUM_ALLOWED_ORIGINS` must include the exact public front-end origin
 (`https://eventos.invita-ya.com` in production); multiple origins are separated
 with commas.
+
+Vero and Juan's `/i/vero-y-juan/album` is a Google Drive-backed guest album.
+It reuses the shared album UI and Drive proxy; the server folder setting is
+`GOOGLE_DRIVE_ALBUM_VERO_Y_JUAN_FOLDER_ID`.
 
 The dashboard route fetches
 `public/invitations/<slug>/rsvp-access.json`, validates the supplied key in the

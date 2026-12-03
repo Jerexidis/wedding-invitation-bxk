@@ -34,7 +34,7 @@ the minimum invitation-specific files needed for a task.
 | `gretel-y-geraldine` | standalone-custom | xv | none | 4 files | 9.09 MB |
 | `eiza-camila` | standalone-custom | xv | mixed | 4 files | 7.40 MB |
 | `ivanna-flores` | standalone-custom | xv | whatsapp | 4 files | 1.72 MB |
-| `vero-y-juan` | standalone-custom | boda | none | 3 files | 4.88 MB |
+| `vero-y-juan` | standalone-custom | boda | none | 5 files | 4.93 MB |
 | `plantilla-boda-mexicana` | standalone-custom | boda | whatsapp | 3 files | 18.53 MB |
 | `menu-desayunos` | standalone-custom | menu | none | 2 files | 2.17 MB |
 | `carlos-juaquin` | standalone-custom | bautizo | whatsapp | 3 files | 7.92 MB |
@@ -247,7 +247,7 @@ the minimum invitation-specific files needed for a task.
 - Architecture: `standalone-custom`
 - Flags: gallery, audio, calendar
 - Design brief: `src/invitations/vero-y-juan/DESIGN.md`
-- Source: `src/invitations/vero-y-juan/DESIGN.md`, `src/invitations/vero-y-juan/index.jsx`, `src/invitations/vero-y-juan/invitation.css`
+- Source: `src/invitations/vero-y-juan/album.css`, `src/invitations/vero-y-juan/Album.jsx`, `src/invitations/vero-y-juan/DESIGN.md`, `src/invitations/vero-y-juan/index.jsx`, `src/invitations/vero-y-juan/invitation.css`
 
 ### plantilla-boda-mexicana
 
