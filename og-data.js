@@ -169,4 +169,9 @@ export const ogData = {
         description: 'La felicidad se comparte y nosotros queremos compartir la nuestra: ¡Carlos Joaquín se bautiza! ¡Te esperamos para festejar!',
         image: '/invitations/carlos-juaquin/img/og-preview.jpg',
     },
+    'fiesta-rebeca': {
+        title: 'Fiesta de Rebeca',
+        description: 'Fiesta de Rebeca',
+        image: '/invitations/fiesta-rebeca/img/og-preview.jpg',
+    },
 }
