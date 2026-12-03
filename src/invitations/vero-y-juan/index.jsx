@@ -330,6 +330,38 @@ function Events() {
     )
 }
 
+function DressCode() {
+    return (
+        <section className="ays-dress" aria-labelledby="ays-dress-title">
+            <SectionTitle eyebrow="Un detalle especial" light>Dress code</SectionTitle>
+            <p className="ays-dress__note" id="ays-dress-title">
+                Les pedimos llevar al menos una prenda en azul cielo.
+            </p>
+            <div className="ays-dress__swatch" aria-label="Azul cielo de referencia">
+                <span aria-hidden="true" />
+                <strong>Azul cielo</strong>
+            </div>
+            <p className="ays-dress__thanks">
+                Agradecemos mucho que nos acompañen luciendo este color tan especial para nosotros.
+            </p>
+        </section>
+    )
+}
+
+function SoundNotice({ onClose }) {
+    return (
+        <div className="ays-sound-notice" role="presentation">
+            <section className="ays-sound-notice__card" role="dialog" aria-modal="true" aria-labelledby="ays-sound-notice-title" aria-describedby="ays-sound-notice-copy">
+                <Music2 size={27} strokeWidth={1.3} aria-hidden="true" />
+                <p>Un detalle para disfrutar</p>
+                <h2 id="ays-sound-notice-title">Sube el volumen</h2>
+                <span id="ays-sound-notice-copy">Te invitamos a subir el volumen de tu dispositivo para disfrutar la música de nuestra invitación.</span>
+                <button type="button" onClick={onClose}>Continuar</button>
+            </section>
+        </div>
+    )
+}
+
 function Gallery({ hidden }) {
     if (hidden) return null
     const layout = [photos[0], photos[1], photos[2], photos[3], photos[4], photos[5]]
@@ -345,6 +377,7 @@ function Gallery({ hidden }) {
 
 export default function VeroYJuan({ hideGallery = false }) {
     const [open, setOpen] = useState(false)
+    const [showSoundNotice, setShowSoundNotice] = useState(false)
 
     useEffect(() => {
         const previous = document.title
@@ -373,7 +406,7 @@ export default function VeroYJuan({ hideGallery = false }) {
     return (
         <div className="ays-invitation">
             <MusicControl active={open} />
-            {!open ? <Opening onOpen={() => setOpen(true)} /> : (
+            {!open ? <Opening onOpen={() => { setOpen(true); setShowSoundNotice(true) }} /> : (
                 <main>
                     <Hero />
                     <Quote />
@@ -382,6 +415,7 @@ export default function VeroYJuan({ hideGallery = false }) {
                     <Countdown />
                     <Padrinos />
                     <Events />
+                    <DressCode />
                     <Gallery hidden={hideGallery} />
                     <footer className="ays-footer">
                         <Heart size={22} fill="currentColor" />
@@ -391,6 +425,7 @@ export default function VeroYJuan({ hideGallery = false }) {
                     </footer>
                 </main>
             )}
+            {open && showSoundNotice && <SoundNotice onClose={() => setShowSoundNotice(false)} />}
         </div>
     )
 }
