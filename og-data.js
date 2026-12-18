@@ -169,10 +169,10 @@ export const ogData = {
         description: 'La felicidad se comparte y nosotros queremos compartir la nuestra: ¡Carlos Joaquín se bautiza! ¡Te esperamos para festejar!',
         image: '/invitations/carlos-juaquin/img/og-preview.jpg',
     },
-    'bautizo-pequeno-heroe': {
+    'bautizo-alejandro': {
         title: 'Bautizo y primer cumpleaños de Alejandro',
         description: 'Acompáñanos a celebrar el bautizo y primer cumpleaños de Alejandro este 9 de enero de 2027.',
-        image: '/invitations/bautizo-pequeno-heroe/img/alejandro-hercules.webp',
+        image: '/invitations/bautizo-alejandro/img/alejandro-hercules.webp',
     },
     'fiesta-rebeca': {
         title: 'Fiesta de Rebeca',

@@ -357,9 +357,9 @@ const invitations = [
     },
 
     {
-        slug: 'bautizo-pequeno-heroe',
+        slug: 'bautizo-alejandro',
         title: 'Bautizo y primer cumpleaños | Alejandro',
-        component: lazy(() => import('./bautizo-pequeno-heroe/index.jsx')),
+        component: lazy(() => import('./bautizo-alejandro/index.jsx')),
         enabled: true,
         excludeFromPortfolio: true,
         eventType: 'bautizo',

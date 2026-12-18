@@ -38,7 +38,7 @@ the minimum invitation-specific files needed for a task.
 | `plantilla-boda-mexicana` | standalone-custom | boda | whatsapp | 3 files | 18.53 MB |
 | `menu-desayunos` | standalone-custom | menu | none | 2 files | 2.17 MB |
 | `carlos-juaquin` | standalone-custom | bautizo | whatsapp | 3 files | 7.92 MB |
-| `bautizo-pequeno-heroe` | standalone-custom | bautizo | whatsapp | 4 files | 7.74 MB |
+| `bautizo-alejandro` | standalone-custom | bautizo | whatsapp | 4 files | 7.99 MB |
 | `fiesta-rebeca` | standalone-custom | — | custom/none | 2 files | 14.22 MB |
 
 ## Targeted context
@@ -273,13 +273,13 @@ the minimum invitation-specific files needed for a task.
 - Design brief: `src/invitations/carlos-juaquin/DESIGN.md`
 - Source: `src/invitations/carlos-juaquin/config.json`, `src/invitations/carlos-juaquin/DESIGN.md`, `src/invitations/carlos-juaquin/index.jsx`
 
-### bautizo-pequeno-heroe
+### bautizo-alejandro
 
-- Entry: `src/invitations/bautizo-pequeno-heroe/index.jsx`
+- Entry: `src/invitations/bautizo-alejandro/index.jsx`
 - Architecture: `standalone-custom`
 - Flags: gallery, audio, calendar
-- Design brief: `src/invitations/bautizo-pequeno-heroe/DESIGN.md`
-- Source: `src/invitations/bautizo-pequeno-heroe/DESIGN.md`, `src/invitations/bautizo-pequeno-heroe/index.jsx`, `src/invitations/bautizo-pequeno-heroe/invitation.css`, `src/invitations/bautizo-pequeno-heroe/invitation.manifest.json`
+- Design brief: `src/invitations/bautizo-alejandro/DESIGN.md`
+- Source: `src/invitations/bautizo-alejandro/DESIGN.md`, `src/invitations/bautizo-alejandro/index.jsx`, `src/invitations/bautizo-alejandro/invitation.css`, `src/invitations/bautizo-alejandro/invitation.manifest.json`
 
 ### fiesta-rebeca
 

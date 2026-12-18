@@ -949,7 +949,7 @@
       }
     },
     {
-      "slug": "bautizo-pequeno-heroe",
+      "slug": "bautizo-alejandro",
       "title": "Bautizo y primer cumpleaños | Alejandro",
       "architecture": "standalone-custom",
       "enabled": true,
@@ -964,18 +964,18 @@
         "calendar": true
       },
       "sourceFiles": [
-        "src/invitations/bautizo-pequeno-heroe/DESIGN.md",
-        "src/invitations/bautizo-pequeno-heroe/index.jsx",
-        "src/invitations/bautizo-pequeno-heroe/invitation.css",
-        "src/invitations/bautizo-pequeno-heroe/invitation.manifest.json"
+        "src/invitations/bautizo-alejandro/DESIGN.md",
+        "src/invitations/bautizo-alejandro/index.jsx",
+        "src/invitations/bautizo-alejandro/invitation.css",
+        "src/invitations/bautizo-alejandro/invitation.manifest.json"
       ],
-      "designBrief": "src/invitations/bautizo-pequeno-heroe/DESIGN.md",
+      "designBrief": "src/invitations/bautizo-alejandro/DESIGN.md",
       "assets": {
-        "files": 11,
-        "images": 9,
+        "files": 15,
+        "images": 13,
         "audio": 1,
-        "bytes": 8117960,
-        "megabytes": 7.74
+        "bytes": 8380070,
+        "megabytes": 7.99
       }
     },
     {

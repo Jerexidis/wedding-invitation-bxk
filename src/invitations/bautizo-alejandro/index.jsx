@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, Cross, MapPin, Music2, Sparkles } from 'lucide-react'
 import './invitation.css'
 
-const base = '/invitations/bautizo-pequeno-heroe/img'
+const base = '/invitations/bautizo-alejandro/img'
 const slides = [
     { id: 'bautizo', label: 'Bautizo' },
     { id: 'familia', label: 'Familia y ceremonia' },
@@ -13,7 +13,7 @@ const slides = [
 ]
 const ceremonyMap = 'https://www.google.com/maps/search/?api=1&query=Capilla+de+la+Virgen+de+la+Dulce+Espera+Av+Ni%C3%B1os+H%C3%A9roes+126+Trojes+de+Alonso'
 const partyMap = 'https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+Castillo+1ra+Privada+Benigno+Ch%C3%A1vez+617+Jes%C3%BAs+Mar%C3%ADa+Aguascalientes'
-export default function BautizoPequenoHeroe() {
+export default function BautizoAlejandro() {
     const deckRef = useRef(null)
     const audioRef = useRef(null)
     const [activeSlide, setActiveSlide] = useState(0)
@@ -66,15 +66,14 @@ export default function BautizoPequenoHeroe() {
             <span className="slide-counter">{String(activeSlide + 1).padStart(2, '0')} <i>/ {String(slides.length).padStart(2, '0')}</i></span>
             <div>{slides.map((slide, index) => <button key={slide.id} onClick={() => jumpTo(index)} className={index === activeSlide ? 'rail-dot active' : 'rail-dot'} aria-label={`Ir a diapositiva ${index + 1}: ${slide.label}`} aria-current={index === activeSlide ? 'step' : undefined} />)}</div>
         </aside>
-        <audio ref={audioRef} src="/invitations/bautizo-pequeno-heroe/audio/no-importa-la-distancia.mp3" loop preload="none" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
+        <audio ref={audioRef} src="/invitations/bautizo-alejandro/audio/no-importa-la-distancia.mp3" loop preload="metadata" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
         <button className={`music-toggle${musicPlaying ? ' is-playing' : ''}`} type="button" onClick={toggleMusic} aria-label={musicPlaying ? 'Pausar música' : 'Reproducir música'} title={musicPlaying ? 'Pausar música' : 'Reproducir música'}><Music2 size={16} /></button>
 
         <section className="invite-slide baptism-slide" id="bautizo">
             <div className="baptism-bg" aria-hidden="true" />
-            <img className="baptism-floral" src={`${base}/baptism-candle-cutout.webp`} alt="" />
-            <img className="baptism-decor baptism-decor--angel" src={`${base}/baptism-angel-cutout.webp`} alt="" />
-            <img className="baptism-decor baptism-decor--doves" src={`${base}/baptism-doves-cutout.webp`} alt="" />
-            <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-cutout.webp`} alt="" />
+            <img className="baptism-scene-art" src={`${base}/baptism-angel-watercolor.webp`} alt="Ángel y pila bautismal en acuarela" />
+            <img className="baptism-decor baptism-decor--dove" src={`${base}/baptism-dove-watercolor.webp`} alt="Paloma con una rama de olivo" />
+            <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-watercolor.webp`} alt="Cruz con paño azul" />
             <div className="baptism-copy">
                 <p className="formal-kicker"><span /> Una bendición para compartir <span /></p>
                 <div className="cross-emblem"><Cross size={22} strokeWidth={1.2} /></div>
@@ -89,7 +88,6 @@ export default function BautizoPequenoHeroe() {
         </section>
 
         <section className="invite-slide ceremony-slide" id="familia">
-            <img className="ceremony-candle" src={`${base}/baptism-candle-cutout.webp`} alt="" />
             <div className="ceremony-content">
                 <p className="formal-kicker"><span /> El comienzo de un camino <span /></p>
                 <h2>Con el amor de<br /><em>mis papás y padrinos</em></h2>
@@ -130,7 +128,6 @@ export default function BautizoPequenoHeroe() {
         </section>
 
         <section className="invite-slide rsvp-section" id="confirmar">
-            <img className="rsvp-cloud-art" src={`${base}/baptism-cloud-cutout.webp`} alt="" />
             <div className="rsvp-card"><div className="rsvp-medallion">A</div><p className="birthday-kicker">Nos encantará verte</p><h2>¿Nos acompañas?</h2><p className="rsvp-copy">Confirma tu asistencia al bautizo y al primer cumpleaños de Alejandro.</p>
                 <form onSubmit={confirmAttendance}><label htmlFor="guest-name">Tu nombre</label><input id="guest-name" value={guestName} onChange={(event) => setGuestName(event.target.value)} placeholder="Nombre y apellido" required /><label htmlFor="guest-count">Personas que asistirán</label><select id="guest-count" value={guestCount} onChange={(event) => setGuestCount(event.target.value)}><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select><button className="confirm-button" type="submit">Confirmar por WhatsApp <span>↗</span></button></form>
             </div>

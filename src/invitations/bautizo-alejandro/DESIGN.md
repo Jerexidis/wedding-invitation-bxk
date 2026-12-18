@@ -2,7 +2,7 @@
 
 ## Technical profile
 
-- Slug: `bautizo-pequeno-heroe`
+- Slug: `bautizo-alejandro`
 - Event type: `bautizo`
 - Architecture: `standalone-custom`
 - Functional reference: `carlos-juaquin`
