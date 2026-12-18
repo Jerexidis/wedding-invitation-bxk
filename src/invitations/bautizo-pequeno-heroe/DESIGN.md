@@ -18,7 +18,7 @@ One invitation for the same honoree, told in two chapters: a quiet, formal bapti
 - Palette: ivory, stone, muted gold, and ink for chapter one; Aegean blue, bright sky blue, warm white, and gold for chapter two.
 - Typography: Cormorant Garamond display with DM Sans utility text.
 - Composition: formal baptism title and ceremony details, animated curtain transition, then a full-screen birthday hero with a large portrait and floating Hercules/Pegasus cutouts, followed by reception details and RSVP.
-- References: user-provided Hercules baby and Pegasus illustrations.
+- References: user-provided Hercules baby, Pegasus, and watercolor cloud illustrations.
 
 ## Structure
 
@@ -33,6 +33,6 @@ Keep transitions subtle and honor reduced-motion preferences.
 ## Preserve
 
 - Use the provided family names, January 9, 2027 event date, venues, and contact number as the current event details.
-- Keep the user-provided baptism decorations on the formal slides and the transparent Hercules/Pegasus illustrations on the birthday slides.
+- Keep the user-provided baptism decorations on the formal slides and the transparent Hercules/Pegasus cutouts with watercolor clouds on the birthday slides.
 - Keep the music user-controlled; browsers require a tap before playback starts.
 - Keep the six-slide navigation, locations, reception meal time, and RSVP easy to reach on narrow screens.
