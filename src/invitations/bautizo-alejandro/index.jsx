@@ -26,8 +26,6 @@ export default function BautizoAlejandro() {
     useEffect(() => {
         const previousTitle = document.title
         document.title = 'Bautizo y primer cumpleaños de Alejandro'
-        const openTimer = window.setTimeout(() => setEnvelopeOpen(true), 700)
-        const closeTimer = window.setTimeout(() => setEnvelopeVisible(false), 3000)
         const deck = deckRef.current
         const slideObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -41,14 +39,18 @@ export default function BautizoAlejandro() {
         deck?.querySelectorAll('.invite-slide').forEach((slide) => slideObserver.observe(slide))
         return () => {
             document.title = previousTitle
-            window.clearTimeout(openTimer)
-            window.clearTimeout(closeTimer)
             slideObserver.disconnect()
         }
     }, [])
 
-    const openEnvelope = () => {
+    const openEnvelope = async () => {
         setEnvelopeOpen(true)
+        try {
+            await audioRef.current?.play()
+            setMusicPlaying(true)
+        } catch {
+            setMusicPlaying(false)
+        }
         window.setTimeout(() => setEnvelopeVisible(false), 900)
     }
 
@@ -73,18 +75,14 @@ export default function BautizoAlejandro() {
     return <main className="hero-invite slide-deck" ref={deckRef}>
         {envelopeVisible && (
             <div className={`envelope-intro${envelopeOpen ? ' is-open' : ''}`} role="dialog" aria-label="Invitación de Alejandro">
-                <div className="envelope-shadow" />
-                <button className="envelope" type="button" onClick={openEnvelope} aria-label="Abrir invitación">
-                    <span className="envelope-back" />
-                    <span className="envelope-letter">
-                        <img src={`${base}/alejandro-hercules.webp`} alt="" />
-                        <strong>Alejandro</strong>
-                        <small>Bautizo y primer cumpleaños</small>
-                    </span>
-                    <span className="envelope-flap" />
-                    <span className="envelope-front" />
-                    <span className="envelope-seal">A</span>
-                </button>
+                <div className="envelope-card">
+                    <p className="envelope-kicker">Una celebración muy especial</p>
+                    <img className="envelope-cross" src={`${base}/baptism-cross-watercolor.webp`} alt="" />
+                    <h2>Alejandro</h2>
+                    <p className="envelope-copy">Con mucha alegría te invitamos a celebrar mi bautizo y primer cumpleaños.</p>
+                    <button className="envelope-seal" type="button" onClick={openEnvelope} aria-label="Abrir invitación">A</button>
+                    <p className="envelope-action">Abrir invitación</p>
+                </div>
             </div>
         )}
         <audio ref={audioRef} src="/invitations/bautizo-alejandro/audio/i-wont-say-im-in-love.mp3" loop preload="metadata" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
@@ -123,7 +121,7 @@ export default function BautizoAlejandro() {
             <div className="transition-curtain curtain-left" /><div className="transition-curtain curtain-right" />
             <div className="transition-stars" aria-hidden="true">✦　✧　✦　✧　✦</div>
             <div className="transition-copy"><span className="transition-overline">Termina la ceremonia...</span><span className="transition-line" /><h2>¡La aventura<br /><em>apenas comienza!</em></h2><p>Un mismo festejado, dos motivos para celebrar.</p><button onClick={() => jumpTo(3)}>Abrir capítulo II <ArrowRight size={15} /></button></div>
-            <img className="transition-art" src={`${base}/pegaso-cutout.webp`} alt="Pegaso alza el vuelo" />
+            <img className="transition-art" src={`${base}/alejandro-baby-pegasus.png`} alt="Alejandro montando a Pegaso" />
             <div className="transition-stamp">II</div>
             <SlideNav index={2} total={slides.length} moveSlide={moveSlide} />
         </section>
