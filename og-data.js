@@ -172,7 +172,7 @@ export const ogData = {
     'bautizo-alejandro': {
         title: 'Bautizo y primer cumpleaños de Alejandro',
         description: 'Acompáñanos a celebrar el bautizo y primer cumpleaños de Alejandro este 9 de enero de 2027.',
-        image: '/invitations/bautizo-alejandro/img/alejandro-hercules.webp',
+        image: '/invitations/bautizo-alejandro/img/og-preview.jpg',
     },
     'fiesta-rebeca': {
         title: 'Fiesta de Rebeca',

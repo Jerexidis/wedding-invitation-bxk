@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowLeft, ArrowRight, Cross, MapPin, Music2, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, Cross, MapPin, Music2 } from 'lucide-react'
 import './invitation.css'
 
 const base = '/invitations/bautizo-alejandro/img'
@@ -20,10 +20,14 @@ export default function BautizoAlejandro() {
     const [musicPlaying, setMusicPlaying] = useState(false)
     const [guestName, setGuestName] = useState('')
     const [guestCount, setGuestCount] = useState('2')
+    const [envelopeVisible, setEnvelopeVisible] = useState(true)
+    const [envelopeOpen, setEnvelopeOpen] = useState(false)
 
     useEffect(() => {
         const previousTitle = document.title
         document.title = 'Bautizo y primer cumpleaños de Alejandro'
+        const openTimer = window.setTimeout(() => setEnvelopeOpen(true), 700)
+        const closeTimer = window.setTimeout(() => setEnvelopeVisible(false), 3000)
         const deck = deckRef.current
         const slideObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -35,8 +39,18 @@ export default function BautizoAlejandro() {
             })
         }, { root: deck, threshold: 0.56 })
         deck?.querySelectorAll('.invite-slide').forEach((slide) => slideObserver.observe(slide))
-        return () => { document.title = previousTitle; slideObserver.disconnect() }
+        return () => {
+            document.title = previousTitle
+            window.clearTimeout(openTimer)
+            window.clearTimeout(closeTimer)
+            slideObserver.disconnect()
+        }
     }, [])
+
+    const openEnvelope = () => {
+        setEnvelopeOpen(true)
+        window.setTimeout(() => setEnvelopeVisible(false), 900)
+    }
 
     const jumpTo = (index) => deckRef.current?.querySelector(`#${slides[index].id}`)?.scrollIntoView({ behavior: 'smooth' })
     const moveSlide = (step) => jumpTo(Math.min(slides.length - 1, Math.max(0, activeSlide + step)))
@@ -57,26 +71,33 @@ export default function BautizoAlejandro() {
         window.open(`https://wa.me/524493695495?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
     }
     return <main className="hero-invite slide-deck" ref={deckRef}>
-        <div className="sample-banner"><Sparkles size={13} /> Invitación de Alejandro <span>•</span> Bautizo y primer cumpleaños</div>
-        <nav className="top-nav" aria-label="Navegación de invitación">
-            <a href="#bautizo" className="monogram" onClick={(event) => { event.preventDefault(); jumpTo(0) }} aria-label="Inicio">A<span>✦</span></a>
-            <div><button onClick={() => jumpTo(0)}>Bautizo</button><button onClick={() => jumpTo(3)}>Cumpleaños</button><button onClick={() => jumpTo(6)}>RSVP</button></div>
-        </nav>
-        <aside className="slide-rail" aria-label="Diapositivas">
-            <span className="slide-counter">{String(activeSlide + 1).padStart(2, '0')} <i>/ {String(slides.length).padStart(2, '0')}</i></span>
-            <div>{slides.map((slide, index) => <button key={slide.id} onClick={() => jumpTo(index)} className={index === activeSlide ? 'rail-dot active' : 'rail-dot'} aria-label={`Ir a diapositiva ${index + 1}: ${slide.label}`} aria-current={index === activeSlide ? 'step' : undefined} />)}</div>
-        </aside>
+        {envelopeVisible && (
+            <div className={`envelope-intro${envelopeOpen ? ' is-open' : ''}`} role="dialog" aria-label="Invitación de Alejandro">
+                <div className="envelope-shadow" />
+                <button className="envelope" type="button" onClick={openEnvelope} aria-label="Abrir invitación">
+                    <span className="envelope-back" />
+                    <span className="envelope-letter">
+                        <img src={`${base}/alejandro-hercules.webp`} alt="" />
+                        <strong>Alejandro</strong>
+                        <small>Bautizo y primer cumpleaños</small>
+                    </span>
+                    <span className="envelope-flap" />
+                    <span className="envelope-front" />
+                    <span className="envelope-seal">A</span>
+                </button>
+            </div>
+        )}
         <audio ref={audioRef} src="/invitations/bautizo-alejandro/audio/no-importa-la-distancia.mp3" loop preload="metadata" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
         <button className={`music-toggle${musicPlaying ? ' is-playing' : ''}`} type="button" onClick={toggleMusic} aria-label={musicPlaying ? 'Pausar música' : 'Reproducir música'} title={musicPlaying ? 'Pausar música' : 'Reproducir música'}><Music2 size={16} /></button>
 
         <section className="invite-slide baptism-slide" id="bautizo">
             <div className="baptism-bg" aria-hidden="true" />
             <img className="baptism-scene-art" src={`${base}/baptism-angel-watercolor.webp`} alt="Ángel y pila bautismal en acuarela" />
-            <img className="baptism-decor baptism-decor--dove" src={`${base}/baptism-dove-watercolor.webp`} alt="Paloma con una rama de olivo" />
-            <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-watercolor.webp`} alt="Cruz con paño azul" />
+            <img className="baptism-decor baptism-decor--dove" src={`${base}/baptism-dove-cutout.png`} alt="Paloma con una rama de olivo" />
+            <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-cutout.webp`} alt="Cruz bautismal" />
             <div className="baptism-copy">
                 <p className="formal-kicker"><span /> Una bendición para compartir <span /></p>
-                <div className="cross-emblem"><Cross size={22} strokeWidth={1.2} /></div>
+                <div className="cross-emblem"><img src={`${base}/baptism-cross-cutout.webp`} alt="" /></div>
                 <p className="baptism-label">Mi bautizo</p>
                 <h1>Alejandro</h1>
                 <div className="fine-rule"><span>✦</span></div>
@@ -128,7 +149,7 @@ export default function BautizoAlejandro() {
         </section>
 
         <section className="invite-slide rsvp-section" id="confirmar">
-            <div className="rsvp-card"><div className="rsvp-medallion">A</div><p className="birthday-kicker">Nos encantará verte</p><h2>¿Nos acompañas?</h2><p className="rsvp-copy">Confirma tu asistencia al bautizo y al primer cumpleaños de Alejandro.</p>
+            <div className="rsvp-card"><p className="birthday-kicker">Nos encantará verte</p><h2>¿Nos acompañas?</h2><p className="rsvp-copy">Confirma tu asistencia al bautizo y al primer cumpleaños de Alejandro.</p>
                 <form onSubmit={confirmAttendance}><label htmlFor="guest-name">Tu nombre</label><input id="guest-name" value={guestName} onChange={(event) => setGuestName(event.target.value)} placeholder="Nombre y apellido" required /><label htmlFor="guest-count">Personas que asistirán</label><select id="guest-count" value={guestCount} onChange={(event) => setGuestCount(event.target.value)}><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select><button className="confirm-button" type="submit">Confirmar por WhatsApp <span>↗</span></button></form>
             </div>
             <div className="slide-endnote">BAUTIZO Y PRIMER CUMPLEAÑOS · 9 ENERO 2027</div>
