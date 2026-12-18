@@ -76,7 +76,7 @@ export default function BautizoAlejandro() {
         {envelopeVisible && (
             <div className={`envelope-intro${envelopeOpen ? ' is-open' : ''}`} role="dialog" aria-label="Invitación de Alejandro">
                 <div className="envelope-card">
-                    <img className="envelope-angel" src={`${base}/baptism-angel-cutout.webp`} alt="" />
+                    <img className="envelope-angel" src={`${base}/baptism-angel-communion.png`} alt="" />
                     <img className="envelope-baby" src={`${base}/baptism-baby-pegasus-floating.png`} alt="" />
                     <p className="envelope-kicker">Tienes una invitación</p>
                     <h2>Alejandro</h2>
