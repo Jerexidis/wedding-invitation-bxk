@@ -949,6 +949,36 @@
       }
     },
     {
+      "slug": "bautizo-pequeno-heroe",
+      "title": "Bautizo y primer cumpleaños | Alejandro",
+      "architecture": "standalone-custom",
+      "enabled": true,
+      "demo": false,
+      "eventType": "bautizo",
+      "eventDate": "2027-01-09",
+      "portfolioGalleryAllowed": false,
+      "services": {
+        "rsvp": "whatsapp",
+        "gallery": true,
+        "audio": true,
+        "calendar": true
+      },
+      "sourceFiles": [
+        "src/invitations/bautizo-pequeno-heroe/DESIGN.md",
+        "src/invitations/bautizo-pequeno-heroe/index.jsx",
+        "src/invitations/bautizo-pequeno-heroe/invitation.css",
+        "src/invitations/bautizo-pequeno-heroe/invitation.manifest.json"
+      ],
+      "designBrief": "src/invitations/bautizo-pequeno-heroe/DESIGN.md",
+      "assets": {
+        "files": 11,
+        "images": 9,
+        "audio": 1,
+        "bytes": 8117960,
+        "megabytes": 7.74
+      }
+    },
+    {
       "slug": "fiesta-rebeca",
       "title": "Fiesta de Rebeca · Bellota",
       "architecture": "standalone-custom",

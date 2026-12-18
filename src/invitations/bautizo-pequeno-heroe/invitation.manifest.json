@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "slug": "bautizo-pequeno-heroe",
+  "title": "Bautizo y primer cumpleaños | Alejandro",
+  "eventType": "bautizo",
+  "architecture": "standalone-custom",
+  "status": "draft",
+  "registered": false,
+  "functionalReference": "carlos-juaquin",
+  "entry": "index.jsx",
+  "styles": [
+    "invitation.css"
+  ],
+  "services": {
+    "audio": true,
+    "calendar": false,
+    "gallery": false,
+    "rsvp": "whatsapp",
+    "seo": true
+  }
+}

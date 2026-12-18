@@ -357,6 +357,17 @@ const invitations = [
     },
 
     {
+        slug: 'bautizo-pequeno-heroe',
+        title: 'Bautizo y primer cumpleaños | Alejandro',
+        component: lazy(() => import('./bautizo-pequeno-heroe/index.jsx')),
+        enabled: true,
+        excludeFromPortfolio: true,
+        eventType: 'bautizo',
+        rsvpMode: 'whatsapp',
+        eventDate: '2027-01-09',
+    },
+
+    {
         slug: 'fiesta-rebeca',
         title: 'Fiesta de Rebeca · Bellota',
         component: lazy(() => import('./fiesta-rebeca/index.jsx')),
