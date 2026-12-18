@@ -80,7 +80,7 @@ export default function BautizoAlejandro() {
                     <img className="envelope-baby" src={`${base}/baptism-baby-pegasus-floating.png`} alt="" />
                     <p className="envelope-kicker">Tienes una invitación</p>
                     <h2>Alejandro</h2>
-                    <p className="envelope-copy">Para una celebración doble: mi bautizo y primer añito.</p>
+                    <p className="envelope-copy">Para una celebración doble.</p>
                     <button className="envelope-seal" type="button" onClick={openEnvelope} aria-label="Abrir invitación">A</button>
                     <p className="envelope-action">Abrir invitación</p>
                 </div>
