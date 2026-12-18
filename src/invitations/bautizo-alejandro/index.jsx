@@ -152,7 +152,9 @@ export default function BautizoAlejandro() {
             <div className="rsvp-card"><p className="birthday-kicker">Nos encantará verte</p><h2>¿Nos acompañas?</h2><p className="rsvp-copy">Confirma tu asistencia al bautizo y al primer cumpleaños de Alejandro.</p>
                 <form onSubmit={confirmAttendance}><label htmlFor="guest-name">Tu nombre</label><input id="guest-name" value={guestName} onChange={(event) => setGuestName(event.target.value)} placeholder="Nombre y apellido" required /><label htmlFor="guest-count">Personas que asistirán</label><select id="guest-count" value={guestCount} onChange={(event) => setGuestCount(event.target.value)}><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select><button className="confirm-button" type="submit">Confirmar por WhatsApp <span>↗</span></button></form>
             </div>
-            <div className="slide-endnote">BAUTIZO Y PRIMER CUMPLEAÑOS · 9 ENERO 2027</div>
+            <a className="slide-endnote" href="https://invita-ya.com" target="_blank" rel="noopener noreferrer">
+                Hecho con Invita-Ya
+            </a>
             <SlideNav index={5} total={slides.length} moveSlide={moveSlide} />
         </section>
     </main>
