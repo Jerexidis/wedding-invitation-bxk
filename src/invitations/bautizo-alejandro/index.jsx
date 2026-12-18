@@ -76,10 +76,11 @@ export default function BautizoAlejandro() {
         {envelopeVisible && (
             <div className={`envelope-intro${envelopeOpen ? ' is-open' : ''}`} role="dialog" aria-label="Invitación de Alejandro">
                 <div className="envelope-card">
-                    <p className="envelope-kicker">Una celebración muy especial</p>
-                    <img className="envelope-cross" src={`${base}/baptism-cross-watercolor.webp`} alt="" />
+                    <img className="envelope-angel" src={`${base}/baptism-angel-cutout.webp`} alt="" />
+                    <img className="envelope-baby" src={`${base}/baptism-baby-pegasus-floating.png`} alt="" />
+                    <p className="envelope-kicker">Tienes una invitación</p>
                     <h2>Alejandro</h2>
-                    <p className="envelope-copy">Con mucha alegría te invitamos a celebrar mi bautizo y primer cumpleaños.</p>
+                    <p className="envelope-copy">Para una celebración doble: mi bautizo y primer añito.</p>
                     <button className="envelope-seal" type="button" onClick={openEnvelope} aria-label="Abrir invitación">A</button>
                     <p className="envelope-action">Abrir invitación</p>
                 </div>
