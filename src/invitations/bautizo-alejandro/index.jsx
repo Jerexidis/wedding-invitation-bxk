@@ -87,7 +87,7 @@ export default function BautizoAlejandro() {
                 </button>
             </div>
         )}
-        <audio ref={audioRef} src="/invitations/bautizo-alejandro/audio/no-importa-la-distancia.mp3" loop preload="metadata" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
+        <audio ref={audioRef} src="/invitations/bautizo-alejandro/audio/i-wont-say-im-in-love.mp3" loop preload="metadata" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
         <button className={`music-toggle${musicPlaying ? ' is-playing' : ''}`} type="button" onClick={toggleMusic} aria-label={musicPlaying ? 'Pausar música' : 'Reproducir música'} title={musicPlaying ? 'Pausar música' : 'Reproducir música'}><Music2 size={16} /></button>
 
         <section className="invite-slide baptism-slide" id="bautizo">
