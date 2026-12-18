@@ -91,7 +91,7 @@ export default function BautizoAlejandro() {
 
         <section className="invite-slide baptism-slide" id="bautizo">
             <div className="baptism-bg" aria-hidden="true" />
-            <img className="baptism-scene-art" src={`${base}/baptism-angel-watercolor.webp`} alt="Ángel y pila bautismal en acuarela" />
+            <img className="baptism-scene-art" src={`${base}/baptism-angel-communion.png`} alt="Ángel y pila bautismal" />
             <img className="baptism-decor baptism-decor--dove" src={`${base}/baptism-dove-cutout.png`} alt="Paloma con una rama de olivo" />
             <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-watercolor.webp`} alt="Cruz bautismal" />
             <div className="baptism-copy">
