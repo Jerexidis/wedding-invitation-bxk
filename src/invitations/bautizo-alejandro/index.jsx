@@ -94,10 +94,10 @@ export default function BautizoAlejandro() {
             <div className="baptism-bg" aria-hidden="true" />
             <img className="baptism-scene-art" src={`${base}/baptism-angel-watercolor.webp`} alt="Ángel y pila bautismal en acuarela" />
             <img className="baptism-decor baptism-decor--dove" src={`${base}/baptism-dove-cutout.png`} alt="Paloma con una rama de olivo" />
-            <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-cutout.webp`} alt="Cruz bautismal" />
+            <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-watercolor.webp`} alt="Cruz bautismal" />
             <div className="baptism-copy">
                 <p className="formal-kicker"><span /> Una bendición para compartir <span /></p>
-                <div className="cross-emblem"><img src={`${base}/baptism-cross-cutout.webp`} alt="" /></div>
+                <div className="cross-emblem"><img src={`${base}/baptism-cross-watercolor.webp`} alt="" /></div>
                 <p className="baptism-label">Mi bautizo</p>
                 <h1>Alejandro</h1>
                 <div className="fine-rule"><span>✦</span></div>
