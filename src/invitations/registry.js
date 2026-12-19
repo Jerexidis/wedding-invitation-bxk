@@ -363,7 +363,7 @@ const invitations = [
         enabled: true,
         excludeFromPortfolio: true,
         eventType: 'bautizo',
-        rsvpMode: 'whatsapp',
+        rsvpMode: 'mixed',
         eventDate: '2027-01-09',
     },
 

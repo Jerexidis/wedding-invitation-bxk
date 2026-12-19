@@ -15,7 +15,7 @@
     "audio": true,
     "calendar": false,
     "gallery": false,
-    "rsvp": "whatsapp",
+    "rsvp": "mixed",
     "seo": true
   }
 }

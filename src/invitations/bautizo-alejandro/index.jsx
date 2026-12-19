@@ -20,6 +20,10 @@ export default function BautizoAlejandro() {
     const [musicPlaying, setMusicPlaying] = useState(false)
     const [guestName, setGuestName] = useState('')
     const [guestCount, setGuestCount] = useState('2')
+    const [guestMessage, setGuestMessage] = useState('')
+    const [submitting, setSubmitting] = useState(false)
+    const [submitted, setSubmitted] = useState(false)
+    const [saveError, setSaveError] = useState('')
     const [envelopeVisible, setEnvelopeVisible] = useState(true)
     const [envelopeOpen, setEnvelopeOpen] = useState(false)
 
@@ -67,10 +71,30 @@ export default function BautizoAlejandro() {
             setMusicPlaying(false)
         }
     }
-    const confirmAttendance = (event) => {
+    const confirmAttendance = async (event) => {
         event.preventDefault()
-        const message = `¡Hola! Soy ${guestName.trim()}. Confirmo mi asistencia al bautizo y primer cumpleaños de Alejandro para ${guestCount} persona(s).`
-        window.open(`https://wa.me/524493695495?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+        if (submitting) return
+        setSubmitting(true)
+        setSaveError('')
+        setSubmitted(false)
+        const message = `¡Hola! Soy ${guestName.trim()}. Confirmo mi asistencia al bautizo y primer cumpleaños de Alejandro para ${guestCount} persona(s).${guestMessage.trim() ? `\n\nMensaje: ${guestMessage.trim()}` : ''}`
+        const whatsappWindow = window.open(`https://wa.me/524493695495?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+        if (whatsappWindow) whatsappWindow.opener = null
+
+        try {
+            const { addConfirmation } = await import('../../utils/rsvpStore')
+            await addConfirmation('bautizo-alejandro', {
+                name: guestName.trim(),
+                guests: guestCount,
+                message: guestMessage.trim(),
+            })
+            setSubmitted(true)
+        } catch (error) {
+            console.error('Error saving Bautizo Alejandro RSVP:', error)
+            setSaveError('Tu confirmación se abrió en WhatsApp, pero no pudo guardarse en el dashboard.')
+        } finally {
+            setSubmitting(false)
+        }
     }
     return <main className="hero-invite slide-deck" ref={deckRef}>
         {envelopeVisible && (
@@ -111,7 +135,10 @@ export default function BautizoAlejandro() {
                 <p className="formal-kicker"><span /> El comienzo de un camino <span /></p>
                 <h2>Con el amor de<br /><em>mis papás y padrinos</em></h2>
                 <div className="family-grid"><div><span>Mis papás</span><p>Alejandro Durán<br />Elizabeth Galaviz</p></div><i>✦</i><div><span>Mis padrinos</span><p>Ana Cristina<br />Manuel Lomelí</p></div></div>
-                <div className="ceremony-details"><div className="ceremony-icon"><Cross size={18} /></div><p className="location-time">Ceremonia de bautizo</p><h3>Capilla de la Virgen<br />de la Dulce Espera</h3><p className="location-address">Av. Niños Héroes #126<br />Trojes de Alonso</p><a className="location-button" href={ceremonyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a></div>
+                <div className="ceremony-details">
+                    <img className="ceremony-photo" src={`${base}/iglesia-bautizo.png`} alt="Capilla de la Virgen de la Dulce Espera" />
+                    <div className="ceremony-icon"><Cross size={18} /></div><p className="location-time">Ceremonia de bautizo</p><h3>Capilla de la Virgen<br />de la Dulce Espera</h3><p className="location-address">Av. Niños Héroes #126<br />Trojes de Alonso</p><a className="location-button" href={ceremonyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a>
+                </div>
                 <p className="time-note">12:00 p. m.</p>
             </div>
             <SlideNav index={1} total={slides.length} moveSlide={moveSlide} />
@@ -139,7 +166,10 @@ export default function BautizoAlejandro() {
         <section className="invite-slide reception-slide" id="recepcion">
             <div className="reception-backdrop" aria-hidden="true" />
             <div className="reception-content"><p className="birthday-kicker">La celebración continúa</p><h2>Los esperamos<br /><em>en la fiesta</em></h2>
-                <div className="reception-card"><div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="meal-time"><span>Comienza a las</span><strong>4:00</strong><span>P. M.</span></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a></div>
+                <div className="reception-card">
+                    <img className="reception-photo" src={`${base}/salon-castillo.png`} alt="Salón Castillo" />
+                    <div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="meal-time"><span>Comienza a las</span><strong>4:00 p. m.</strong></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a>
+                </div>
                 <div className="party-timeline"><div><b>01</b><span>Celebramos su bautizo</span></div><i /><div><b>02</b><span>Festejamos su primer año</span></div></div>
             </div>
             <img className="reception-pegasus" src={`${base}/pegaso-cutout.webp`} alt="" />
@@ -148,7 +178,7 @@ export default function BautizoAlejandro() {
 
         <section className="invite-slide rsvp-section" id="confirmar">
             <div className="rsvp-card"><p className="birthday-kicker">Nos encantará verte</p><h2>¿Nos acompañas?</h2><p className="rsvp-copy">Confirma tu asistencia al bautizo y al primer cumpleaños de Alejandro.</p>
-                <form onSubmit={confirmAttendance}><label htmlFor="guest-name">Tu nombre</label><input id="guest-name" value={guestName} onChange={(event) => setGuestName(event.target.value)} placeholder="Nombre y apellido" required /><label htmlFor="guest-count">Personas que asistirán</label><select id="guest-count" value={guestCount} onChange={(event) => setGuestCount(event.target.value)}><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select><button className="confirm-button" type="submit">Confirmar por WhatsApp <span>↗</span></button></form>
+                <form onSubmit={confirmAttendance}><label htmlFor="guest-name">Tu nombre</label><input id="guest-name" value={guestName} onChange={(event) => setGuestName(event.target.value)} placeholder="Nombre y apellido" required /><label htmlFor="guest-count">Personas que asistirán</label><select id="guest-count" value={guestCount} onChange={(event) => setGuestCount(event.target.value)}><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select><label htmlFor="guest-message">Mensaje <span>(opcional)</span></label><textarea id="guest-message" value={guestMessage} onChange={(event) => setGuestMessage(event.target.value)} placeholder="Escribe un mensaje para Alejandro y su familia" rows="3" /><button className="confirm-button" type="submit" disabled={submitting}>{submitting ? 'Guardando confirmación...' : 'Confirmar por WhatsApp'} <span>↗</span></button>{submitted && <p className="rsvp-status rsvp-status--success">Confirmación guardada correctamente.</p>}{saveError && <p className="rsvp-status rsvp-status--error">{saveError}</p>}</form>
             </div>
             <a className="slide-endnote" href="https://invita-ya.com" target="_blank" rel="noopener noreferrer">
                 Hecho con Invita-Ya

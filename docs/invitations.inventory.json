@@ -958,7 +958,7 @@
       "eventDate": "2027-01-09",
       "portfolioGalleryAllowed": false,
       "services": {
-        "rsvp": "whatsapp",
+        "rsvp": "mixed",
         "gallery": true,
         "audio": true,
         "calendar": true
@@ -971,11 +971,11 @@
       ],
       "designBrief": "src/invitations/bautizo-alejandro/DESIGN.md",
       "assets": {
-        "files": 21,
-        "images": 19,
+        "files": 24,
+        "images": 21,
         "audio": 1,
-        "bytes": 6429793,
-        "megabytes": 6.13
+        "bytes": 7405088,
+        "megabytes": 7.06
       }
     },
     {
