@@ -74,13 +74,12 @@ export default function BautizoAlejandro() {
     }
     return <main className="hero-invite slide-deck" ref={deckRef}>
         {envelopeVisible && (
-            <div className={`envelope-intro${envelopeOpen ? ' is-open' : ''}`} role="dialog" aria-label="Invitación de Alejandro">
+            <div className={`envelope-intro${envelopeOpen ? ' is-open' : ''}`} role="dialog" aria-label="Invitación para una celebración doble">
                 <div className="envelope-card">
                     <img className="envelope-angel" src={`${base}/baptism-angel-communion.png`} alt="" />
                     <img className="envelope-baby" src={`${base}/baptism-baby-pegasus-floating.png`} alt="" />
-                    <p className="envelope-kicker">Tienes una invitación</p>
-                    <h2>Alejandro</h2>
-                    <p className="envelope-copy">Para una celebración doble.</p>
+                    <p className="envelope-kicker">Tenemos una invitación para ti</p>
+                    <p className="envelope-copy">Para una celebración doble.<br />Ábrela para conocerla.</p>
                     <button className="envelope-seal" type="button" onClick={openEnvelope} aria-label="Abrir invitación">A</button>
                     <p className="envelope-action">Abrir invitación</p>
                 </div>
@@ -111,7 +110,7 @@ export default function BautizoAlejandro() {
             <div className="ceremony-content">
                 <p className="formal-kicker"><span /> El comienzo de un camino <span /></p>
                 <h2>Con el amor de<br /><em>mis papás y padrinos</em></h2>
-                <div className="family-grid"><div><span>Mis papás</span><p>Alejandro Ouran<br />Elizabeth Galaviz</p></div><i>✦</i><div><span>Mis padrinos</span><p>Ana Cristina<br />Manuel Lomelí</p></div></div>
+                <div className="family-grid"><div><span>Mis papás</span><p>Alejandro Durán<br />Elizabeth Galaviz</p></div><i>✦</i><div><span>Mis padrinos</span><p>Ana Cristina<br />Manuel Lomelí</p></div></div>
                 <div className="ceremony-details"><div className="ceremony-icon"><Cross size={18} /></div><p className="location-time">Ceremonia de bautizo</p><h3>Capilla de la Virgen<br />de la Dulce Espera</h3><p className="location-address">Av. Niños Héroes #126<br />Trojes de Alonso</p><a className="location-button" href={ceremonyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a></div>
                 <p className="time-note">12:00 p. m.</p>
             </div>
@@ -140,7 +139,7 @@ export default function BautizoAlejandro() {
         <section className="invite-slide reception-slide" id="recepcion">
             <div className="reception-backdrop" aria-hidden="true" />
             <div className="reception-content"><p className="birthday-kicker">La celebración continúa</p><h2>Los esperamos<br /><em>en la fiesta</em></h2>
-                <div className="reception-card"><div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="meal-time"><span>COMIDA</span><strong>4:30 — 6:30</strong><span>P. M.</span></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a></div>
+                <div className="reception-card"><div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="meal-time"><span>Comienza a las</span><strong>4:00</strong><span>P. M.</span></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a></div>
                 <div className="party-timeline"><div><b>01</b><span>Celebramos su bautizo</span></div><i /><div><b>02</b><span>Festejamos su primer año</span></div></div>
             </div>
             <img className="reception-pegasus" src={`${base}/pegaso-cutout.webp`} alt="" />
