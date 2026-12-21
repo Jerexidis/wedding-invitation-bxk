@@ -99,27 +99,31 @@ export default function BautizoAlejandro() {
     return <main className="hero-invite slide-deck" ref={deckRef}>
         {envelopeVisible && (
             <div className={`envelope-intro${envelopeOpen ? ' is-open' : ''}`} role="dialog" aria-label="Invitación para una celebración doble">
-                <div className="envelope-card">
-                    <img className="envelope-angel" src={`${base}/baptism-angel-communion.png`} alt="" />
-                    <img className="envelope-baby" src={`${base}/baptism-baby-pegasus-floating.png`} alt="" />
-                    <p className="envelope-kicker">Tenemos una invitación para ti</p>
-                    <p className="envelope-copy">Para una celebración doble.<br />Ábrela para conocerla.</p>
-                    <button className="envelope-seal" type="button" onClick={openEnvelope} aria-label="Abrir invitación">A</button>
-                    <p className="envelope-action">Abrir invitación</p>
+                <div className="envelope-scene">
+                    <img className="envelope-float envelope-float--angel" src={`${base}/baptism-angel-communion.png`} alt="" />
+                    <img className="envelope-float envelope-float--pegasus" src={`${base}/baptism-baby-pegasus-floating.png`} alt="" />
+                    <p className="envelope-kicker">Con mucho cariño, para ti</p>
+                    <button className="envelope-trigger" type="button" onClick={openEnvelope} aria-label="Abrir invitación">
+                        <span className="envelope-letter"><strong>Alejandro</strong><small>9 · ENERO · 2027</small></span>
+                        <span className="envelope-body" />
+                        <span className="envelope-flap" />
+                        <span className="envelope-seal" aria-hidden="true">✦</span>
+                    </button>
+                    <p className="envelope-copy">Tienes una invitación doble</p>
+                    <p className="envelope-action">Toca el sobre para abrir</p>
                 </div>
             </div>
         )}
         <audio ref={audioRef} src="/invitations/bautizo-alejandro/audio/i-wont-say-im-in-love.mp3" loop preload="metadata" onPause={() => setMusicPlaying(false)} onPlay={() => setMusicPlaying(true)} />
-        <button className={`music-toggle${musicPlaying ? ' is-playing' : ''}`} type="button" onClick={toggleMusic} aria-label={musicPlaying ? 'Pausar música' : 'Reproducir música'} title={musicPlaying ? 'Pausar música' : 'Reproducir música'}><Music2 size={16} /></button>
+        <button className={`music-toggle${musicPlaying ? ' is-playing' : ''}`} style={{ display: envelopeVisible ? 'none' : undefined }} type="button" onClick={toggleMusic} aria-label={musicPlaying ? 'Pausar música' : 'Reproducir música'} title={musicPlaying ? 'Pausar música' : 'Reproducir música'}><Music2 size={16} /></button>
 
         <section className="invite-slide baptism-slide" id="bautizo">
             <div className="baptism-bg" aria-hidden="true" />
-            <img className="baptism-scene-art" src={`${base}/baptism-angel-communion.png`} alt="Ángel y pila bautismal" />
             <img className="baptism-decor baptism-decor--dove" src={`${base}/baptism-dove-cutout.png`} alt="Paloma con una rama de olivo" />
             <img className="baptism-decor baptism-decor--cross" src={`${base}/baptism-cross-watercolor.webp`} alt="Cruz bautismal" />
             <div className="baptism-copy">
                 <p className="formal-kicker"><span /> Una bendición para compartir <span /></p>
-                <div className="cross-emblem"><img src={`${base}/baptism-cross-watercolor.webp`} alt="" /></div>
+                <div className="cross-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4v24M7 12h18" /></svg></div>
                 <p className="baptism-label">Mi bautizo</p>
                 <h1>Alejandro</h1>
                 <div className="fine-rule"><span>✦</span></div>
@@ -137,9 +141,8 @@ export default function BautizoAlejandro() {
                 <div className="family-grid"><div><span>Mis papás</span><p>Alejandro Durán<br />Elizabeth Galaviz</p></div><i>✦</i><div><span>Mis padrinos</span><p>Ana Cristina<br />Manuel Lomelí</p></div></div>
                 <div className="ceremony-details">
                     <img className="ceremony-photo" src={`${base}/iglesia-bautizo.png`} alt="Capilla de la Virgen de la Dulce Espera" />
-                    <div className="ceremony-icon"><Cross size={18} /></div><p className="location-time">Ceremonia de bautizo</p><h3>Capilla de la Virgen<br />de la Dulce Espera</h3><p className="location-address">Av. Niños Héroes #126<br />Trojes de Alonso</p><a className="location-button" href={ceremonyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a>
+                    <div className="ceremony-icon"><Cross size={18} /></div><p className="location-time">Ceremonia · 12:00 p. m.</p><h3>Capilla de la Virgen<br />de la Dulce Espera</h3><p className="location-address">Av. Niños Héroes #126<br />Trojes de Alonso</p><a className="location-button" href={ceremonyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Abrir en Google Maps</a>
                 </div>
-                <p className="time-note">12:00 p. m.</p>
             </div>
             <SlideNav index={1} total={slides.length} moveSlide={moveSlide} />
         </section>
@@ -168,7 +171,7 @@ export default function BautizoAlejandro() {
             <div className="reception-content"><p className="birthday-kicker">La celebración continúa</p><h2>Los esperamos<br /><em>en la fiesta</em></h2>
                 <div className="reception-card">
                     <img className="reception-photo" src={`${base}/salon-castillo.png`} alt="Salón Castillo" />
-                    <div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="meal-time"><span>Comienza a las</span><strong>4:00 p. m.</strong></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Cómo llegar</a>
+                    <div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="meal-time"><span>Comida · servicio de 2 horas</span><strong>4:30–6:30 p. m.</strong></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Abrir en Google Maps</a>
                 </div>
                 <div className="party-timeline"><div><b>01</b><span>Celebramos su bautizo</span></div><i /><div><b>02</b><span>Festejamos su primer año</span></div></div>
             </div>

@@ -14,6 +14,7 @@ const RsvpDashboard = () => {
     const [searchParams] = useSearchParams()
     const [confirmations, setConfirmations] = useState([])
     const [loading, setLoading] = useState(true)
+    const [loadError, setLoadError] = useState('')
     const [deleting, setDeleting] = useState(null)
     const [searchTerm, setSearchTerm] = useState('')
     const [showExportMenu, setShowExportMenu] = useState(false)
@@ -116,8 +117,10 @@ const RsvpDashboard = () => {
         try {
             const data = await getConfirmations(slug)
             setConfirmations(data)
+            setLoadError('')
         } catch (err) {
             console.error('Error fetching confirmations:', err)
+            setLoadError('No se pudo conectar con la base de datos. Usa “Actualizar” para volver a intentar.')
         } finally {
             setLoading(false)
         }
@@ -535,6 +538,12 @@ const RsvpDashboard = () => {
                             <div className="rsvp-empty-state">
                                 <div className="rsvp-loader"></div>
                                 <p>Cargando confirmaciones...</p>
+                            </div>
+                        ) : loadError ? (
+                            <div className="rsvp-empty-state" role="alert">
+                                <div className="rsvp-empty-icon" aria-hidden="true">⚠️</div>
+                                <h3 className="rsvp-empty-title">No se pudieron cargar las confirmaciones</h3>
+                                <p className="rsvp-empty-desc">{loadError}</p>
                             </div>
                         ) : confirmations.length === 0 ? (
                             <div className="rsvp-empty-state">
