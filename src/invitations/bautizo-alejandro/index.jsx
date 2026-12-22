@@ -171,7 +171,7 @@ export default function BautizoAlejandro() {
             <div className="reception-content"><p className="birthday-kicker">La celebración continúa</p><h2>Los esperamos<br /><em>en la fiesta</em></h2>
                 <div className="reception-card">
                     <img className="reception-photo" src={`${base}/salon-castillo.png`} alt="Salón Castillo" />
-                    <div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="meal-time"><span>Comida · servicio de 2 horas</span><strong>4:30–6:30 p. m.</strong></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Abrir en Google Maps</a>
+                    <div className="reception-spark">✦</div><p className="location-time">Recepción y cumpleaños</p><h3>Salón Castillo</h3><p className="location-address">617, 1ra. Privada Benigno Chávez<br />Jesús María</p><div className="party-start"><span>La fiesta comienza</span><strong>4:00 p. m.</strong></div><div className="meal-time"><span>Comida · servicio de 2 horas</span><strong>4:30–6:30 p. m.</strong></div><a className="location-button" href={partyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Abrir en Google Maps</a>
                 </div>
                 <div className="party-timeline"><div><b>01</b><span>Celebramos su bautizo</span></div><i /><div><b>02</b><span>Festejamos su primer año</span></div></div>
             </div>
