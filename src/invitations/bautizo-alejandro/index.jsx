@@ -141,7 +141,7 @@ export default function BautizoAlejandro() {
                 <div className="family-grid"><div><span>Mis papás</span><p>Alejandro Durán<br />Elizabeth Galaviz</p></div><i>✦</i><div><span>Mis padrinos</span><p>Ana Cristina<br />Manuel Lomelí</p></div></div>
                 <div className="ceremony-details">
                     <img className="ceremony-photo" src={`${base}/iglesia-bautizo.png`} alt="Capilla de la Virgen de la Dulce Espera" />
-                    <div className="ceremony-icon"><Cross size={18} /></div><p className="location-time">Ceremonia · 12:00 p. m.</p><h3>Capilla de la Virgen<br />de la Dulce Espera</h3><p className="location-address">Av. Niños Héroes #126<br />Trojes de Alonso</p><a className="location-button" href={ceremonyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Abrir en Google Maps</a>
+                    <div className="ceremony-icon"><Cross size={18} /></div><p className="location-time">Ceremonia · 01:30 p. m.</p><h3>Capilla de la Virgen<br />de la Dulce Espera</h3><p className="location-address">Av. Niños Héroes #126<br />Trojes de Alonso</p><a className="location-button" href={ceremonyMap} target="_blank" rel="noreferrer"><MapPin size={15} /> Abrir en Google Maps</a>
                 </div>
             </div>
             <SlideNav index={1} total={slides.length} moveSlide={moveSlide} />
