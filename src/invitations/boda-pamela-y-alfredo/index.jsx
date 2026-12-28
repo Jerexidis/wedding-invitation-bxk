@@ -44,7 +44,7 @@ const events = [
         type: 'Recepción',
         name: 'Arrayan Jardín Social',
         address: 'Av. Primero de Diciembre 232, Aguascalientes, Ags.',
-        time: '19:00 horas',
+        time: '18:30 horas',
         maps: 'https://www.google.com/maps/place/ARRAYAN+Jard%C3%ADn+Social/@21.9143432,-102.3433629,17z/data=!3m1!4b1!4m6!3m5!1s0x8429efa2c14a01cf:0xbcc644a7c495596!8m2!3d21.9143432!4d-102.340788!16s%2Fg%2F11md37ycwb?entry=ttu',
         icon: Sparkles,
         photo: `${BASE}/img/venue-reception.webp`,
